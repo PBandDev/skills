@@ -10,7 +10,7 @@ Use documentation for the installed release when the default branch differs. If 
 
 ## Independent files
 
-Use CLI help to choose `run`, `convert`, or `batch` and discover input, creation, action-file, and export syntax. Pass paths and JSON as individual arguments using the host shell's quoting rules. Establish the working directory and keep outputs separate from inputs unless replacement is intended.
+Use CLI help to choose the subcommand and discover input, creation, action-file, and export syntax. Pass paths and JSON as individual arguments using the host shell's quoting rules. Establish the working directory and keep outputs separate from inputs unless replacement is intended.
 
 Each CLI invocation owns its session. Use a persistent session when later edits depend on earlier replies; otherwise batch known operations or save and reopen a layered checkpoint.
 
