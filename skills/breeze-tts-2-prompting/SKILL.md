@@ -22,12 +22,7 @@ The prompt writing below is the same everywhere. Only field names and defaults c
 | Official [`infer.py` / streaming API](https://github.com/breezeblue-ai/breeze-tts) | `--text` `--instruction` `--ref-audio` `--ref-text` `--cfg-scale` `--seed` | CFG defaults to 1.0. Pass `--cfg-scale 4` for design and direction. |
 | Hosted [BreezeBlue API](https://docs.breezeblue.ai/) | `text`, `instructions`, `voice_settings.guidance_scale`; design uses `voice_description` | A saved voice ID replaces the clip and transcript |
 
-**Sources.** Two official layers, ranked:
-
-1. **Open weights**, authoritative for a local model: the [model card](https://huggingface.co/BreezeBlue/Breeze-TTS-2) and the [breeze-tts code](https://github.com/breezeblue-ai/breeze-tts).
-2. **Hosted docs**: [Voice Design prompting](https://docs.breezeblue.ai/guides/voice-design-prompting), [Voice instruction prompting](https://docs.breezeblue.ai/guides/voice-instruction-prompting), [Audio tags](https://docs.breezeblue.ai/guides/audio-tags). The writing advice transfers to the open weights. Their guidance ranges and 34-tag list are hosted facts, not verified on the open weights.
-
-When the two layers disagree, follow layer 1 and say so.
+**Sources** : The [model card](https://huggingface.co/BreezeBlue/Breeze-TTS-2), the [breeze-tts code](https://github.com/breezeblue-ai/breeze-tts), and the hosted docs ([Voice Design prompting](https://docs.breezeblue.ai/guides/voice-design-prompting), [Voice instruction prompting](https://docs.breezeblue.ai/guides/voice-instruction-prompting), [Audio tags](https://docs.breezeblue.ai/guides/audio-tags)).
 
 ## Pick the mode
 
@@ -82,25 +77,18 @@ More examples, verbatim: [references/examples.md](references/examples.md).
 
 Tags go **inside `text`**, at the point where the sound happens. English uses parentheses; Chinese uses square brackets. Use one syntax per line.
 
-**Confirmed** on the open weights (model card):
-
-- English: `(laugh)` `(cough)` `(clears throat)` `(sigh)`
-- Chinese: `[笑]` `[咳嗽]` `[清嗓子]` `[叹气]`
-
-**Hosted list**, try by ear on the open weights. English uses the `-s` form:
-
 | Kind | English | Chinese |
 | --- | --- | --- |
-| Laughter | `(laughs)` `(chuckles)` `(giggles)` | `[笑]` `[轻笑]` `[咯咯笑]` |
+| Laughter | `(laugh)` `(laughs)` `(chuckles)` `(giggles)` | `[笑]` `[轻笑]` `[咯咯笑]` |
 | Crying, pain | `(crying)` `(sobs)` `(whimpers)` `(groans)` `(moans)` | `[哭声]` `[抽泣]` `[呜咽]` `[呻吟]` `[哀号]` |
-| Breathing | `(sighs)` `(gasps)` `(inhales)` `(exhales)` `(breathing heavily)` | `[叹气]` `[惊呼]` `[吸气]` `[呼气]` `[喘息]` |
+| Breathing | `(sigh)` `(sighs)` `(gasps)` `(inhales)` `(exhales)` `(breathing heavily)` | `[叹气]` `[惊呼]` `[吸气]` `[呼气]` `[喘息]` |
 | Delivery | `(whispers)` `(shouts)` `(screams)` `(singing)` `(humming)` `(stutters)` `(pause)` | `[耳语]` `[喊叫]` `[惨叫]` `[唱歌]` `[哼歌]` `[结巴]` `[停顿]` |
-| Throat, nose | `(clears throat)` `(coughs)` `(sniffs)` | `[清嗓]` `[咳嗽]` `[吸鼻子]` |
+| Throat, nose | `(clears throat)` `(cough)` `(coughs)` `(sniffs)` | `[清嗓子]` `[清嗓]` `[咳嗽]` `[吸鼻子]` |
 | Mouth | `(smacks lips)` `(clicks tongue)` | `[咂嘴]` `[啧嘴]` |
 | Reflexes | `(yawns)` `(sneezes)` `(hiccups)` `(burps)` `(gulps)` `(gags)` | `[打哈欠]` `[打喷嚏]` `[打嗝]` `[打饱嗝]` `[吞咽]` `[干呕]` |
 | Reactions | `(grunts)` `(scoffs)` `(snorts)` | `[闷哼]` `[冷笑]` `[哼鼻子]` |
 
-A tag that fails gets **read aloud** ("bracket laugh"). Listen for that first. For a sound with no tag, write it as words ("Heh...") or move it to the instruction ("with a nervous laugh after the first phrase"). Parenthesized stage directions like `(angrily)` belong in the instruction, never in `text`.
+A tag is the first tool for a sound or a pause: `Wait. (pause) Did you hear that?` For a sound with no tag, write it as words ("Heh...") or move it to the instruction ("with a nervous laugh after the first phrase"). `text` speaks everything outside this table as words, so a stage direction like `(angrily)` goes in the instruction.
 
 ## Reference clip and transcript
 
