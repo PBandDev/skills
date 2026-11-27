@@ -66,11 +66,11 @@ Extensions that stay clean: calendar types (Year, Quarter, Month) to anchor proj
 - This week, this month: a view with `field: <date key>`, `op: after`, `value: 7 days ago`.
 - A day-by-day feed: **History** (`Ctrl+K`, "Go to History"; code name Pulse). It lists git commits grouped by day, so it needs a git vault with commits. AutoGit keeps it current.
 - In a git vault, `created` is the author date of the first commit that touched the file, and `modified` is the newer of the last commit and the file's own time. To import old notes with their real dates, commit each one with `GIT_AUTHOR_DATE` and `GIT_COMMITTER_DATE` set to that date.
-- There is no calendar grid. Month or quarter grouping needs calendar notes (`Year`, `Quarter`, `Month` types) that other notes point at with `belongs_to`.
+- There is no calendar grid. The Kanban layout groups a list into columns by one property, such as `status` (`views-and-types.md`). Month or quarter grouping needs calendar notes (`Year`, `Quarter`, `Month` types) that other notes point at with `belongs_to`.
 
 ## Inbox triage
 
-The Inbox holds every note that is not marked `_organized: true`, not archived, and not a type definition.
+The Inbox is optional (Settings > Workflow). When on, it holds every note that is not marked `_organized: true`, not archived, and not a type definition. `.md` files under `attachments/` stay out of it and out of All Notes.
 
 For each Inbox note:
 
@@ -84,7 +84,7 @@ A note is organized when you can answer: what kind of thing is this, what is it 
 
 ## Health checks
 
-Run these with search or grep. Leave out type notes, `AGENTS.md`, `CLAUDE.md`, and archived notes, and ignore wikilinks inside code spans and code fences.
+Run these with search or grep. Leave out type notes, `AGENTS.md`, the optional `CLAUDE.md` and `GEMINI.md` shims, and archived notes, and ignore wikilinks inside code spans and code fences.
 
 - **Orphans** — notes with no relationship key of any name and no inbound links.
 - **Broken links** — wikilinks whose target matches no filename, title, or alias.

@@ -1,6 +1,6 @@
 # Rich Note Bodies
 
-The Markdown Tolaria's rich editor renders, and how to write it so it lasts. The editor re-writes the whole body each time the user edits a note. **Durable** Markdown is the set of forms that come back unchanged from that save. Write only durable forms.
+The Markdown Tolaria's rich editor renders, and how to write it so it lasts. When the user edits a note, the editor patches the original file: untouched text keeps its exact bytes, and each region the user edited is rewritten in the editor's own form. **Durable** Markdown is the set of forms that come back unchanged when their region is rewritten. Write only durable forms.
 
 ## Durable forms
 
@@ -18,7 +18,7 @@ The Markdown Tolaria's rich editor renders, and how to write it so it lasts. The
 | Code | A fence with a language label. Always label it. |
 | Table | A pipe table, one line per row |
 | Link | `[text](https://example.com)` |
-| Note link | `[[filename]]` or `[[filename|label]]` |
+| Note link | `[[filename]]` or `[[filename|label]]`. Inside backticks it stays literal text, not a link. |
 | Image | `![alt](attachments/file.png)` on its own line |
 | File card | `[report.pdf](attachments/report.pdf)` on its own line |
 | Math | `$x^2$` inline, a `$$` block for display |
@@ -89,9 +89,9 @@ flowchart LR
 
 ## Tables
 
-- One line per row. A line break inside a cell becomes a space.
+- One line per row. A line break inside a cell is stored as `<br>`; write `<br>` for one.
 - Cells take inline formatting, wikilinks, and `$x$`. Write a literal pipe as `\|`.
-- Column alignment is not kept.
+- Column alignment (`:---`, `---:`) lasts while the table is untouched; an edit to the table can reset it to `---`.
 - Use a table for a small grid of text. When the rows hold numbers to total, or the user will keep adding rows, use a sheet note (`sheets.md`).
 
 ## Images and files
@@ -123,7 +123,7 @@ This places an empty whiteboard for the user to draw on. Give each board in a no
 | Wanted | Write instead |
 | --- | --- |
 | Underline, text color, centered text | Bold, a highlight, or a callout |
-| A collapsible section (`<details>`, toggles) | A heading. The user can fold any heading in the editor. |
+| A collapsible section (`<details>`, toggles) | A heading, or a list item with nested items. The user can fold either in the editor. |
 | Footnotes | An inline link, or a `## Sources` list |
 | A quote inside a quote, a list inside a callout | Separate blocks, one after another |
 | An image size or title | An italic caption line |
@@ -131,14 +131,14 @@ This places an empty whiteboard for the user to draw on. Give each board in a no
 | A hard line break inside a paragraph | Two paragraphs, or a list |
 | Raw HTML, an HTML comment, or placeholder text like `<name>` (it counts as HTML) | An `html` fence when it should render; backticks around a placeholder; otherwise leave it out |
 
-The editor also normalizes on save: `*` bullets become `-`, `_italic_` becomes `*italic*`, `[!NOTE]` becomes `[!note]`, blank lines between frontmatter and H1 go, and the file ends with one newline. Writing the durable form first keeps the user's git diffs clean.
+In a region the user edits, the editor also normalizes: `*` bullets become `-`, `_italic_` becomes `*italic*`, and `[!NOTE]` becomes `[!note]`. Writing the durable form first keeps the user's git diffs clean.
 
 ## Display options
 
 Two optional `_` keys change how one note is shown. Set them when the user or their preferences ask for it.
 
 - `_width: wide` — for notes that are mostly tables, diagrams, or dashboards.
-- `_icon:` — an emoji, or a Phosphor icon name in kebab-case such as `rocket`. It replaces the type's icon for this note.
+- `_icon:` — an emoji, a Phosphor icon name in kebab-case such as `rocket`, or an `http(s)` image URL. It replaces the type's icon for this note.
 
 ## Long notes
 

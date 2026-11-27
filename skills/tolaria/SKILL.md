@@ -5,7 +5,7 @@ description: Use when working in a Tolaria vault or with Tolaria MCP tools
 
 # Tolaria
 
-[Tolaria](https://tolaria.md) is a local-first knowledge base. A vault is a folder of Markdown files with YAML frontmatter. The files are the source of truth, and the app re-reads them when they change. You work on those files from your own harness, outside the app; the user reads the result in Tolaria. Written for Tolaria 2026.9.
+[Tolaria](https://tolaria.md) is a local-first knowledge base. A vault is a folder of Markdown files with YAML frontmatter. The files are the source of truth, and the app re-reads them when they change. You work on those files from your own harness or from the app's AI panel (`reference/app-and-mcp.md`); the user reads the result in Tolaria. Written for Tolaria 2026.11.
 
 ## Orient
 
@@ -27,7 +27,7 @@ Done when you can name the vault, its types, and the exact keys and status value
 | Type | The `type:` value. It must equal a type's name exactly, case included. Folders never set the type. |
 | Type definition | A note with `type: Type`. Its H1 is the type's name; without an H1, its filename is (`note.md` defines `Note`). |
 | Relationship | A frontmatter key whose value is a wikilink or a list of wikilinks. |
-| System state | Keys that start with `_`. The app writes them. Leave existing ones as found. Add one only when the job the user asked for needs it: `_display` and `_sheet` for a sheet, the `_` keys of a type you create, `_archived` to archive. |
+| System state | Keys that start with `_`. The app writes them. Leave existing ones as found. Add one only when the job the user asked for needs it: `_display` and `_sheet` for a sheet, the `_` keys of a type you create, `_archived` to archive, `_favorite: true` to favorite (`_favorite_index`, an integer, orders the Favorites section, lowest first). |
 | Saved view | A filter file, `views/<name>.yml`. |
 | Attachment | A file in `attachments/`. |
 
@@ -61,7 +61,7 @@ url: https://example.com
 
 | Write | The user gets |
 | --- | --- |
-| `due: 2026-09-30` (or `2026-09-30T14:00`) | A date picker |
+| `due: 2026-09-30` (or `2026-09-30T14:00`), or an empty key whose name holds the word `date`, `deadline`, `due`, `start`, `end`, or `scheduled` (`review_date:`) | A date picker |
 | `budget: 24000`, `done: true` | A number, a checkbox |
 | `progress: 0.65` | A number. Store a percentage as a fraction; dashboards and sheets format it. |
 | A list under a key named `tags`, `labels`, `categories`, or `keywords` | Tag pills |
@@ -75,8 +75,8 @@ url: https://example.com
 
 ## Relationships and wikilinks
 
-- `belongs_to` is the parent: ownership or composition. `related_to` is a peer. Any other key holding wikilinks is a custom relationship (`owner`, `attendees`, `blocked_by`).
-- Write each link once, on the child. The app shows the reverse side on the target by itself, as *Children*, *Referenced by*, and backlinks.
+- Tolaria has three default relationships. `belongs_to` is the parent: ownership or composition. `related_to` is a peer. `has` is the same parent link written on the parent, listing its parts. Any other key holding wikilinks is a custom relationship (`owner`, `attendees`, `blocked_by`).
+- Write each link once, on the child, with `belongs_to`. The app shows the reverse side on the target by itself, as *Children*, *Referenced by*, and backlinks. Write `has` only when the parent needs a stored list, such as for a dashboard (`reference/dashboards.md`).
 - A relationship shows in the Properties panel, in views, and in Neighborhood mode. A body link is a mention inside a sentence. Use the relationship when the connection should be navigable or filterable.
 - A person, project, or topic that has a note is a relationship: `owner: "[[jane-doe]]"`. One with no note is plain text: `author: John Smith`.
 - In files, link by filename without `.md`: `[[billing-rewrite]]`. A title resolves too, but a filename survives a retitle. Add a label when the sentence needs one: `[[billing-rewrite|the rewrite]]`. Other files keep their extension: `[[report.html]]`.
@@ -95,6 +95,7 @@ Match the content to the form that serves the user best. Before you write a form
 | An HTML visual requested inside a note, including existing HTML or live dashboards | A fenced HTML block in that note | `reference/dashboards.md` |
 | A finished static report or handout | A standalone `.html` file | `reference/dashboards.md` |
 | A recurring question over many notes | A saved view | `reference/views-and-types.md` |
+| Notes on a board, one column per status or other value | A saved view with the Kanban layout | `reference/views-and-types.md` |
 | A recurring kind of thing | A type definition | `reference/views-and-types.md` |
 | A fact to filter or sort on | A property | Frontmatter, above |
 | A connection to navigate | A relationship | Relationships, above |
@@ -113,7 +114,7 @@ Often the best answer combines them: a project note with a dashboard block on to
 
 Done when the frontmatter parses, every wikilink you wrote resolves to an existing file, and the note is connected or you have told the user it stands alone.
 
-New notes land in the user's Inbox. Marking a note organized (`_organized: true`) is the user's triage step.
+When the Inbox is on, new notes land in it. Marking a note organized (`_organized: true`) is the user's triage step.
 
 ## Change a note
 
@@ -122,7 +123,7 @@ New notes land in the user's Inbox. Marking a note organized (`_organized: true`
 - **Rename a file.** Search the whole vault for the old filename and the old title inside `[[...]]`: note bodies, frontmatter, sheet cells and formulas (`=[[old]].B5`), dashboard expressions (`{{[[old]].status}}`), and `views/*.yml` values. Update every hit and keep any `|label`. The app fixes links only for renames made in its own UI. Done when a search for the old filename returns nothing.
 - **Archive.** When the user asks to archive, set `_archived: true`. The note leaves lists and views and stays searchable. To restore, remove the key.
 - **Delete.** Only on the user's explicit request. Tolaria has no trash; a deleted file returns only from git history. Offer archive first.
-- **Git.** The user owns commits, pushes, and pulls. Leave every file valid after each write, because the app may commit on its own a minute after you stop.
+- **Git.** The user owns commits, pushes, and pulls. Leave every file valid after each write, because AutoGit may commit on its own seconds after you stop (`reference/app-and-mcp.md`).
 
 ## Tools
 
@@ -155,4 +156,4 @@ When the user tells you to remember a preference about how their notes are writt
 
 ## Product questions
 
-For how the app itself behaves (shortcuts, settings, git sync, AI setup), read Tolaria's docs at <https://tolaria.md>. They are grouped as `/concepts/`, `/guides/`, `/reference/`, and `/troubleshooting/`.
+For how the app itself behaves (shortcuts, settings, git sync, AI setup), read Tolaria's docs. The app ships them as Markdown in the `agent-docs` folder of its install directory (on Windows `%LOCALAPPDATA%\Tolaria\agent-docs`); search that folder. Online, the docs home is <https://tolaria.md/docs/>, with sections `/start/`, `/concepts/`, `/guides/`, `/reference/`, `/templates/`, `/troubleshooting/`, and `/releases/`.

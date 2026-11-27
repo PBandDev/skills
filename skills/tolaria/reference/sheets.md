@@ -50,17 +50,18 @@ Share used,,,,=E4/E5
 
 ## Formulas
 
-Formulas follow Excel conventions and are calculated by IronCalc: `=B2+B3-B4`, `=SUM(B2:D2)`, `=ROUND(E6, 2)`, `=IF(E6>0, "Up", "Down")`, `=$B$2`, `="Q" & 1`.
+Formulas follow Excel conventions and are calculated by IronCalc: `=B2+B3-B4`, `=SUM(B2:D2)`, `=ROUND(E6, 2)`, `=IF(E6>0, "Up", "Down")`, `="Q" & 1`. `$` fixes a column, a row, or both when the formula is copied: `=$B$2`, `=B$2`, `=$B2`.
 
-Function families available: logical (`IF`, `IFS`, `IFERROR`, `AND`, `OR`, `SWITCH`), math (`SUM`, `SUMIF`, `SUMIFS`, `ROUND`, `PRODUCT`), statistical (`AVERAGE`, `COUNT`, `COUNTA`, `COUNTIF`, `MAX`, `MIN`), lookup (`XLOOKUP`, `VLOOKUP`, `INDEX`, `MATCH`), text (`CONCAT`, `TEXT`, `TEXTJOIN`, `LEFT`, `TRIM`, `UPPER`), date (`TODAY`, `NOW`, `DATE`, `YEAR`, `MONTH`, `EDATE`, `EOMONTH`), plus financial and engineering sets. For anything unusual, check <https://docs.ironcalc.com/functions/>.
+The app bundles 195 functions across the logical, math, lookup, text, information, statistical, date, financial, and engineering families, including `IFS`, `SWITCH`, `SUMIFS`, `COUNTIFS`, `MAXIFS`, `XLOOKUP`, `TEXTJOIN`, `TEXTBEFORE`, `EOMONTH`, and `XIRR`. Before you use a function outside the common ones, check it in the list at <https://tolaria.md/reference/spreadsheet-functions>; IronCalc's docs (<https://docs.ironcalc.com/functions/>) give the syntax.
 
 ### Reading other notes
 
 | Formula | Reads |
 | --- | --- |
 | `=[[revenue]].B5` | One cell of another sheet note |
-| `=[[revenue]].$B$5` | The same, fixed when the formula is copied |
+| `=[[revenue]].$B$5`, `.B$5`, `.$B5` | The same, with both, the row, or the column fixed when the formula is copied |
 | `=[[q3-launch]].budget` | A frontmatter property of a note |
+| `=[[book-notes/the-design-of-everyday-things.md]].rating` | A note named by path; `.md` is allowed |
 | `=[[device]].power.watts` | A nested frontmatter property |
 | `=[[launch-brief]].2` | Line 2 of a note's body, as text |
 
