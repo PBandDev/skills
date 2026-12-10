@@ -11,7 +11,7 @@ Anima is an illustration-focused text-to-image model trained on Danbooru-style t
 
 ## User Preferences
 
-Before writing the first prompt, open `preferences.local.md` in this skill's folder, beside this `SKILL.md`, and apply it: the locked recipes, default tags, negative prompts, and settings there win over every default below. The file is gitignored, so Grep, ripgrep, and `git ls-files` hide it; read it by path. A missing file means no overrides. Users create it by copying `preferences.example.md`.
+Before writing the first prompt, open `preferences.local.md` in this skill's folder, beside this `SKILL.md`, and apply it: the locked recipes, default tags, negative prompts, and settings there win over every default below; Turbo is the one exception — see Model Versions. The file is gitignored, so Grep, ripgrep, and `git ls-files` hide it; read it by path. A missing file means no overrides. Users create it by copying `preferences.example.md`.
 
 Done when its contents are in context or the path returned not found.
 
@@ -116,6 +116,11 @@ The prefix and settings here are tuned for Base. Confirm which checkpoint is loa
 
 
 Turbo v1.2 responds strongly to `anime coloring` for a flatter, traditional anime look; `euler_a` also works. v1.2b is the flatter, more neutral variant, closer to Base, and takes style LoRAs better.
+
+On Turbo:
+
+- The Turbo row wins over `preferences.local.md` for quality tags (`masterpiece`, `best quality`, `score_*`), steps, CFG, and sampler. The preferences win for everything else, meta and year tags included.
+- The negative prompt is inert: ComfyUI skips it at CFG 1. Fill it as usual, and also state each explicit exclusion in the positive prompt as a tag for the wanted result (`barefoot` for "no shoes").
 
 Turbo-baked merges follow Turbo settings. Verify your own merges on one image before batching.
 
