@@ -77,7 +77,7 @@ masterpiece, best quality, score_7, safe,
 
 Swap the rating tag to match the request (see Rating Tags below), and follow user-stated quality tags (for example `score_9`, `highres`) when given.
 
-Score tags are version-conditional — see Model Versions.
+The quality prefix is version-conditional — see Model Versions.
 
 ## Rating Tags
 
@@ -108,12 +108,14 @@ Not supported: `[tag]` down-weighting, `[a:b:0.5]` prompt editing, `[a|b]` alter
 The prefix and settings here are tuned for Base. Confirm which checkpoint is loaded before finalizing.
 
 
-| Version   | Score tags                                                                                                                                                                   | Steps / CFG   |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| Base      | Official prefix as-is (`score_7`)                                                                                                                                            | Settings defaults |
-| Aesthetic | Avoid `score_*` in positive **and** negative — it was trained with quality tags stripped, so score tags push it toward slop. `masterpiece, best quality` is safe to keep      | Settings defaults; tolerates CFG as low as 3 and often looks better there |
-| Turbo     | Not documented; start with Aesthetic's rule                                                                                                                                  | 8-12 / **1**  |
+| Version            | Quality tags                                                                                                                                                                          | Settings                                                                  |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Base               | Official prefix as-is (`score_7`)                                                                                                                                                     | Settings defaults                                                         |
+| Aesthetic          | Avoid `score_*` in positive **and** negative — it was trained with quality tags stripped, so score tags push it toward slop. `masterpiece, best quality` is safe to keep               | Settings defaults; tolerates CFG as low as 3 and often looks better there |
+| Turbo v1.2 / v1.2b | Positive prefix is the rating tag alone — drop `masterpiece, best quality` too; the default look is already detailed and 2.5D-ish. Add a quality tag back only when it improves that prompt | 8 steps, CFG **1**, `euler`, `simple`                                     |
 
+
+Turbo v1.2 responds strongly to `anime coloring` for a flatter, traditional anime look; `euler_a` also works. v1.2b is the flatter, more neutral variant, closer to Base, and takes style LoRAs better.
 
 Turbo-baked merges follow Turbo settings. Verify your own merges on one image before batching.
 
@@ -127,7 +129,7 @@ Defaults — single source of truth for settings values; other sections referenc
 - Scheduler: `simple`
 - Resolution: total pixel area between `512^2` and `1536^2`; suggestions should be divisible by 64 and near or under `1536x1536` total pixels.
 
-Turbo checkpoints override steps/CFG — see Model Versions.
+Turbo checkpoints override steps, CFG, and sampler — see Model Versions.
 
 Sampler notes:
 
@@ -221,7 +223,7 @@ Suggested aspect ratio: 3:4, for example 1280x1728
 | Listing multiple known characters with no descriptions | Add concise visual descriptions to reduce blending.                                |
 | Calling `preferences.local.md` missing after a Grep or `rg` search | Git-aware search hides gitignored files. Read it by path; see User Preferences. |
 | Using SDXL-scale weights (`1.1`, `1.2`)                | Anima needs higher — `(tag:2)` is normal use.                                      |
-| Ignoring which Anima version is loaded                 | Aesthetic drops `score_*`; Turbo is CFG 1 / 8-12 steps. See Model Versions.        |
+| Ignoring which Anima version is loaded                 | Confirm the checkpoint, then apply its row in Model Versions.                      |
 
 ## Resources
 
