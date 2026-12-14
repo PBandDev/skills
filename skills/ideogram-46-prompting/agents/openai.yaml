@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ideogram 4.6 Prompting"
+  short_description: "Write edit and image prompts for Ideogram 4.6 Dev."
+  default_prompt: "Use $ideogram-46-prompting to write an edit instruction or caption for Ideogram 4.6 Dev."
