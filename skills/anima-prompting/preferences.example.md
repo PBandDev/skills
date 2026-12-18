@@ -7,7 +7,7 @@ One line describing your preferred style.
 
 ## Locked recipe
 Positive template:
-[your quality prefix], [rating], 1girl, solo, [Character], [Series], [scenario tags], [your style tags]
+[your quality prefix], [rating], 1girl, solo, [character], [series], [scenario tags], [your style tags]
 
 Negative:
 [your negative prompt]

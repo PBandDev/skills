@@ -59,9 +59,9 @@ Use this tag order:
 
 Rules:
 
-- Normal tags are lowercase and use spaces, not underscores.
-- Score tags keep underscores: `score_9`, `score_8`, through `score_1`.
-- Character and series names use standard English capitalization.
+- Write tags in lowercase, including character and series names. Use spaces instead of underscores between words.
+- Only score tags keep the underscore (`score_9` through `score_1`).
+- In natural language, use standard English capitalization for character and series names.
 - Known character prompts should include both character and series when available.
 - Artist tags must start with `@`; user-provided artist names become artist tags without commentary.
 - Mix tags and natural language when that best preserves intent.
@@ -196,7 +196,7 @@ Output:
 
 ```text
 Positive prompt:
-masterpiece, best quality, score_7, safe, 1girl, Frieren, Sousou no Frieren, @yusuke murata, staff, quiet library
+masterpiece, best quality, score_7, safe, 1girl, frieren, sousou no frieren, @yusuke murata, staff, quiet library
 
 Negative prompt:
 worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, chromatic aberration
