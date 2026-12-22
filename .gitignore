@@ -8,3 +8,4 @@ research/
 .changeset/
 .scratch/
 *.local.md
+*.local.json
