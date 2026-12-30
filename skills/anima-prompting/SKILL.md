@@ -66,6 +66,7 @@ Rules:
 - Artist tags must start with `@`; user-provided artist names become artist tags without commentary.
 - Mix tags and natural language when that best preserves intent.
 - If a concept has no verified tag, preserve it in natural language instead of inventing a fake tag.
+- When Danbooru and Gelbooru name the same tag differently, use the Gelbooru version.
 - Preserve user-provided LoRA syntax and weights. Do not invent or recommend LoRAs.
 - Preserve explicit aspect ratios/resolutions unless the user asks for suggestions.
 
